@@ -97,9 +97,11 @@ Adding or changing a field means touching all four, plus `lib/supabase/database.
   - Text contrast of at least 4.5:1.
   - Animations off under `prefers-reduced-motion`.
 - **Header** (`components/Header.tsx`):
-  - `navLinks` (exactly 6) form a 3×2 grid below 820px.
-  - `adminLink` is rendered separately, at the right of the bar and next to the brand on mobile.
-  - Adding a nav link breaks the symmetric mobile grid.
+  - From 820px up, `navLinks` and `adminLink` sit in one row. The `#site-menu` wrapper is `display: contents` there.
+  - Below 820px they fold into a "Menu" button (`aria-expanded`) that opens a drop-down panel. The panel closes on Escape, on a tap outside, on tabbing out, on following a link, and on growing to desktop width.
+  - The menu state remembers the path it was opened on, so a route change closes it without an effect.
+  - A `<noscript>` style shows the links as a plain list when JavaScript is off. The 820px breakpoint appears in the component and in `app/globals.css`, so keep both in sync.
+- **Phones in the admin area:** each team card uses a container query (`.admin-members`). Below 680px of card width it shows one block per person instead of the table, so the table and the list markup must stay in sync. The totals become a 2×2 grid below 600px.
 - **Fragile measurements:**
   - `--logo-em` on `.hero__title` is the measured width of the CODE♡BLUE wordmark (`components/CodeBlueLogo.tsx`). Re-measure it if the wordmark changes.
   - `--ecg-length` (on `.ecg__line` in `app/globals.css`, drawn by `components/EcgLine.tsx`) must match the ECG path. Re-check it if the heartbeat shape or count changes.

@@ -264,36 +264,63 @@ function RegistrationCard({ registration, number }: { registration: Registration
             <RemoveTeam registration={registration} size={size} />
           </div>
         </div>
-        <div
-          className="table-scroll"
-          role="region"
-          aria-label={`Members of ${registration.team_name}`}
-          tabIndex={0}
-        >
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th scope="col">Role</th>
-                <th scope="col">Name</th>
-                <th scope="col">Phone</th>
-                <th scope="col">University</th>
-                <th scope="col">Program</th>
-              </tr>
-            </thead>
-            <tbody>
-              {registration.participants.map((person) => (
-                <tr key={person.position}>
-                  <td className="admin-table__role">{roleLabel(person.position)}</td>
-                  <th scope="row">{person.full_name}</th>
-                  <td className="admin-table__phone">
-                    <a href={`tel:${person.phone}`}>{formatPhone(person.phone)}</a>
-                  </td>
-                  <td>{person.university}</td>
-                  <td>{person.program}</td>
+        {/* A table where it fits, otherwise (phones) one block per person. CSS picks one. */}
+        <div className="admin-members">
+          <div
+            className="table-scroll admin-members__table"
+            role="region"
+            aria-label={`Members of ${registration.team_name}`}
+            tabIndex={0}
+          >
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Role</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">University</th>
+                  <th scope="col">Program</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {registration.participants.map((person) => (
+                  <tr key={person.position}>
+                    <td className="admin-table__role">{roleLabel(person.position)}</td>
+                    <th scope="row">{person.full_name}</th>
+                    <td className="admin-table__phone">
+                      <a href={`tel:${person.phone}`}>{formatPhone(person.phone)}</a>
+                    </td>
+                    <td>{person.university}</td>
+                    <td>{person.program}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul className="admin-people admin-members__list" aria-label={`Members of ${registration.team_name}`}>
+            {registration.participants.map((person) => (
+              <li key={person.position} className="admin-person">
+                <p className="admin-person__role">{roleLabel(person.position)}</p>
+                <p className="admin-person__name">{person.full_name}</p>
+                <dl className="admin-person__details">
+                  <div>
+                    <dt>Phone</dt>
+                    <dd>
+                      <a href={`tel:${person.phone}`}>{formatPhone(person.phone)}</a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>University</dt>
+                    <dd>{person.university}</dd>
+                  </div>
+                  <div>
+                    <dt>Program</dt>
+                    <dd>{person.program}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </article>
