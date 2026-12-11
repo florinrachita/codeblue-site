@@ -1,0 +1,1166 @@
+/* ==================================================================
+   CODE BLUE: "patient monitor" theme
+   Fonts are provided by next/font as --font-sans / --font-mono.
+   ================================================================== */
+
+:root {
+  --bg: #05070d;
+  --surface: #0a0f1a;
+  --text: #eaf1ff;
+  --muted: #9aa7bd;
+  --border: #1f2a3f;
+  /* Form controls need >= 3:1 against the background (WCAG 1.4.11). */
+  --control-border: #5b6b88;
+
+  --blue: #2f8cff;
+  --blue-hover: #5aa3ff;
+  --on-blue: #021022;
+  --red: #ff3b4e;
+  --red-label: #ff5a6a;
+
+  --green: #7de0a6;
+  --light-blue: #7db4ff;
+  --yellow: #ffd166;
+  --pink: #ff8a95;
+
+  --focus: #7db4ff;
+  --radius: 8px;
+  --radius-button: 6px;
+  --max-width: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+
+  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--light-blue);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-button);
+  background: var(--blue);
+  color: var(--on-blue);
+  font-family: var(--mono);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--max-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label--green {
+  color: var(--green);
+}
+
+.kicker {
+  margin-bottom: 20px;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ---------- Buttons & links ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.button--primary:hover {
+  background: var(--blue-hover);
+  color: var(--on-blue);
+}
+
+.button--secondary {
+  background: transparent;
+  border-color: var(--blue);
+  color: var(--light-blue);
+}
+
+.button--secondary:hover {
+  background: rgba(47, 140, 255, 0.14);
+  color: var(--text);
+}
+
+.button[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+/* Links whose URL is still a [PLACEHOLDER] render as inert text (SmartLink). */
+.is-placeholder,
+.is-placeholder:hover {
+  color: var(--muted);
+  cursor: default;
+}
+
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "brand nav admin";
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.brand {
+  grid-area: brand;
+}
+
+.site-header nav {
+  grid-area: nav;
+  justify-self: end;
+}
+
+/* Admin sits apart from the page links, after a divider. */
+.nav__link--admin {
+  grid-area: admin;
+  position: relative;
+  margin-left: 4px;
+}
+
+.nav__link--admin::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 12px;
+  bottom: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--red-label);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--text);
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-bottom: 2px solid transparent;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav__link:hover {
+  color: var(--text);
+}
+
+.nav__link[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--blue);
+}
+
+@media (max-width: 819px) {
+  .site-header__inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand admin"
+      "nav nav";
+    gap: 0;
+    min-height: 0;
+    padding-top: 6px;
+  }
+
+  .site-header nav {
+    justify-self: stretch;
+  }
+
+  .site-header .nav__link--admin {
+    width: auto;
+    margin-left: 0;
+    padding: 0 0 0 12px;
+  }
+
+  .nav__link--admin::before {
+    display: none;
+  }
+
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav__link {
+    width: 100%;
+    padding: 0 4px;
+  }
+}
+
+/* ---------- Home: hero ---------- */
+
+.hero {
+  padding-block: clamp(48px, 9vw, 112px) clamp(32px, 5vw, 56px);
+}
+
+.org-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px clamp(20px, 3vw, 32px);
+  margin: 0 0 clamp(28px, 4vw, 40px);
+  padding: 0;
+  list-style: none;
+}
+
+.org-logos__img {
+  width: auto;
+  height: clamp(60px, 6vw, 80px);
+}
+
+.hero__title {
+  margin-bottom: 28px;
+  /* The wordmark is ~5.93em wide; shrink it to fit narrow screens, max 132px. */
+  --logo-em: 6.05;
+  font-size: min(132px, calc((100vw - 2 * var(--gutter)) / var(--logo-em)));
+  line-height: 0.95;
+  letter-spacing: -0.023em; /* = -3px at 132px, scales down with the type */
+}
+
+/* ---------- CODE ♡ BLUE wordmark (components/CodeBlueLogo.tsx) ---------- */
+
+.logo {
+  white-space: nowrap;
+}
+
+.logo__solid {
+  color: var(--text);
+}
+
+/* Outlined letters: the stroke is painted first and the background-coloured
+   fill on top, so only the outer half shows and no inner seams appear. */
+.logo__outline {
+  color: var(--bg);
+  -webkit-text-stroke: 0.07em var(--blue);
+  paint-order: stroke fill;
+  /* The stroke grows each letter outwards by 0.035em per side; extra spacing
+     keeps neighbouring outlines from merging. */
+  letter-spacing: 0.03em;
+  margin-right: -0.03em; /* no trailing space after the final E */
+}
+
+.logo__heart {
+  display: inline-block;
+  width: 1.04em;
+  height: 0.74em;
+  margin-inline: -0.02em;
+  vertical-align: -0.01em;
+  overflow: visible;
+}
+
+.logo__heart path,
+.logo__heart polyline {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hero__subtitle {
+  max-width: 640px;
+  margin-bottom: 36px;
+  font-size: clamp(19px, 1.1vw + 15px, 24px);
+  line-height: 1.4;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.hero__note {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Home: ECG line ---------- */
+
+.ecg {
+  width: 100%;
+  height: 110px;
+  /* Lets the dash length below use the SVG's rendered width (cqw). */
+  container-type: inline-size;
+}
+
+.ecg__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ecg__line {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3;
+  /* On-screen length of the stretched trace (non-scaling stroke, 110px tall):
+     about 0.86 x width + 1380px. Measured to stay 0-5% above the true length
+     from 320px to 3840px wide, so the line always finishes drawing. */
+  --ecg-length: calc(0.86 * 100cqw + 1380px);
+}
+
+/* The only animation on the site: the trace draws in once on load.
+   After it ends the dash pattern is dropped (fill-mode: backwards), so the
+   line is always left fully drawn, even where cqw is unsupported. */
+@media (prefers-reduced-motion: no-preference) {
+  .ecg__line {
+    animation: ecg-draw 2.2s cubic-bezier(0.3, 0.1, 0.3, 1) backwards;
+  }
+}
+
+@keyframes ecg-draw {
+  from {
+    stroke-dasharray: var(--ecg-length);
+    stroke-dashoffset: var(--ecg-length);
+  }
+  to {
+    stroke-dasharray: var(--ecg-length);
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Home: vital sign tiles ---------- */
+
+.vitals-section {
+  padding-block: clamp(32px, 5vw, 48px) clamp(64px, 9vw, 112px);
+}
+
+.vitals {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0;
+}
+
+@media (min-width: 600px) {
+  .vitals {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .vitals {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tile {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+}
+
+.tile__label {
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.tile__value {
+  margin: 0;
+  font-size: clamp(20px, 1.2vw + 12px, 26px);
+  line-height: 1.2;
+  color: var(--tone);
+}
+
+.tile--green {
+  --tone: var(--green);
+}
+.tile--blue {
+  --tone: var(--light-blue);
+}
+.tile--yellow {
+  --tone: var(--yellow);
+}
+.tile--pink {
+  --tone: var(--pink);
+}
+
+/* ---------- Inner pages ---------- */
+
+.page {
+  padding-block: clamp(40px, 7vw, 80px) clamp(64px, 8vw, 104px);
+}
+
+.page-header {
+  max-width: 760px;
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
+
+.page-title {
+  margin-bottom: 16px;
+  font-size: clamp(44px, 8vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.023em;
+}
+
+.page-intro {
+  max-width: 640px;
+  font-size: clamp(17px, 0.6vw + 15px, 20px);
+  color: var(--muted);
+}
+
+.card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card__bar {
+  padding: 12px clamp(20px, 3vw, 28px);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.card__body {
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.card__title {
+  margin-bottom: 20px;
+  font-size: clamp(22px, 1vw + 18px, 28px);
+}
+
+/* ---------- Register ---------- */
+
+.register-layout {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .register-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  }
+}
+
+.side-card .card__title {
+  margin-bottom: 12px;
+}
+
+.side-card .text-link {
+  margin-top: 16px;
+}
+
+.key-dates {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.key-dates div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.key-dates dt {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.key-dates dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+/* Form */
+
+.form {
+  container-type: inline-size;
+}
+
+.form-grid {
+  display: grid;
+  gap: 22px;
+}
+
+@container (min-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field__label {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field__error {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--red-label);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* prevents zoom on iOS */
+  line-height: 1.4;
+}
+
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.input:hover {
+  border-color: var(--muted);
+}
+
+.input:focus-visible {
+  outline-offset: 1px;
+  border-color: var(--light-blue);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--red-label);
+}
+
+/* Team section: team name, number of teammates, one box per teammate */
+
+:where(.form) fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-section {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.form-section__title {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.field__legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+/* 0–3 teammates: real radio buttons, drawn as a row of equal buttons that fills the
+   column, as wide as the team name box next to it */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.segmented__option {
+  position: relative;
+}
+
+.segmented__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented__label {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 16px;
+}
+
+.segmented__input:hover + .segmented__label {
+  border-color: var(--muted);
+}
+
+.segmented__input:checked + .segmented__label {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.segmented__input:focus-visible + .segmented__label {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.segmented__input[aria-invalid="true"] + .segmented__label {
+  border-color: var(--red-label);
+}
+
+.teammate {
+  margin-top: 28px;
+  padding: clamp(16px, 4cqw, 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.teammate__title {
+  margin-left: -8px;
+  padding-inline: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--light-blue);
+}
+
+/* Show as many teammate boxes as the number chosen. Without :has() support all three stay
+   visible, and only the first N are checked. */
+@supports selector(:has(*)) {
+  .teammate {
+    display: none;
+  }
+
+  .form:has(.segmented__input[value="1"]:checked) .teammate--1,
+  .form:has(.segmented__input[value="2"]:checked) :is(.teammate--1, .teammate--2),
+  .form:has(.segmented__input[value="3"]:checked) .teammate {
+    display: block;
+  }
+}
+
+.form-consent {
+  margin-top: 32px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.checkbox input[aria-invalid="true"] {
+  outline: 2px solid var(--red-label);
+  outline-offset: 2px;
+}
+
+.checkbox input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-alert-region:focus {
+  outline: none;
+}
+
+.form-alert {
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--red-label);
+  border-radius: var(--radius);
+}
+
+.form-alert__title {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--red-label);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.form-success__title {
+  font-size: clamp(28px, 2vw + 20px, 40px);
+}
+
+.form-success__title:focus {
+  outline: none;
+}
+
+.form-success__text {
+  max-width: 520px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+/* ---------- Empty pages (components/PagePlaceholder.tsx) ---------- */
+
+.empty-state {
+  display: grid;
+  gap: 10px;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px dashed var(--control-border);
+  border-radius: var(--radius);
+}
+
+.empty-state__text {
+  font-family: var(--mono);
+  font-size: clamp(18px, 1vw + 14px, 22px);
+  color: var(--muted);
+}
+
+/* ---------- Admin ---------- */
+
+.admin-header__kicker {
+  overflow-wrap: anywhere;
+}
+
+.admin-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.admin-signin-card {
+  max-width: 520px;
+}
+
+.admin-signin .form-alert-region:empty {
+  display: none;
+}
+
+.admin-stats {
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
+
+.admin-list {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Let the cards shrink so wide tables scroll inside them instead of widening the page. */
+.admin-list > li {
+  min-width: 0;
+}
+
+.admin-card__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.admin-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.admin-card__size {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Wide tables scroll sideways on small screens instead of squeezing the columns. */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-table thead th {
+  border-top: 0;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.admin-table tbody th {
+  font-weight: 700;
+}
+
+.admin-table__role {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.admin-table__phone a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--mono);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ---------- Admin: edit and remove ---------- */
+
+.button--compact {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 15px;
+}
+
+.button--danger {
+  background: transparent;
+  border-color: var(--red-label);
+  color: var(--red-label);
+}
+
+.button--danger:hover {
+  background: rgba(255, 59, 78, 0.14);
+  color: var(--text);
+}
+
+/* Dark text on red: 5.4:1. */
+.button--danger-solid {
+  background: var(--red);
+  color: var(--on-blue);
+}
+
+.button--danger-solid:hover {
+  background: var(--red-label);
+  color: var(--on-blue);
+}
+
+.admin-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+}
+
+.admin-card__head .admin-card__title {
+  margin-bottom: 0;
+}
+
+.admin-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.admin-remove summary {
+  list-style: none;
+}
+
+.admin-remove summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-remove[open] summary {
+  background: rgba(255, 59, 78, 0.14);
+}
+
+.admin-remove__panel {
+  display: grid;
+  gap: 12px;
+  max-width: 340px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--red-label);
+  border-radius: var(--radius-button);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.admin-notice {
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--green);
+}
+
+.admin-notice--error {
+  border-color: var(--red-label);
+  color: var(--red-label);
+}
+
+.admin-edit {
+  max-width: 760px;
+}
+
+.admin-edit__title {
+  overflow-wrap: anywhere;
+}
+
+[id^="team-"] {
+  scroll-margin-top: 24px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding-block: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.site-footer__event {
+  font-weight: 700;
+  color: var(--text);
+}
