@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Website for the CODE BLUE Medical Engineering Innovation Hackathon. Built with Next.js 16 (App Router, Turbopack), React 19, TypeScript, plain CSS (no Tailwind), and Supabase for registrations. See `README.md` for the content-editing guide and Supabase admin setup.
+Website for the CODE BLUE Medical Engineering Innovation Hackathon. Built with Next.js 16 (App Router, Turbopack), React 19, TypeScript, plain CSS (no Tailwind), and Supabase for registrations. `README.md` is intentionally minimal (Romanian, run instructions only); operational notes live here.
 
 ## Next.js version warning (from AGENTS.md)
 
@@ -76,7 +76,9 @@ Adding or changing a field means touching all four, plus `lib/supabase/database.
   - Re-enabling login takes both steps: set the flag to `true` **and** apply `supabase/revert-poc-public-admin.sql`. Otherwise the data stays readable and editable through the database API with the publishable key.
   - The open path calls `connection()` so the page renders per request; without cookies, Next would otherwise prerender it at build time.
 - `lib/admin.ts` `getAdminSession()` resolves to one of `unconfigured | signed-out | not-admin | admin`, and the page renders one screen per state.
-- Server actions live in `actions.ts`: sign in, sign out, `updateTeam` and `removeTeam`. Admin accounts are created by hand in the Supabase dashboard, never by the app.
+- Server actions live in `actions.ts`: sign in, sign out, `updateTeam` and `removeTeam`. Admin accounts are created by hand in the Supabase dashboard, never by the app:
+  - Authentication → Users → Add user (tick Auto Confirm), then in the SQL Editor: `insert into public.admins (user_id) select id from auth.users where email = '…';`
+  - Recommended: turn off "Allow new users to sign up" under Authentication → Sign In / Providers.
 - **Editing.** `teams/[id]/EditTeamForm.tsx` uses the registration form's field names, so `validateRegistration(values, { requireConsent: false })` applies unchanged.
   - It submits with `noValidate`, and errors come back from the server action via `useActionState`.
   - It uses the same CSS `:has()` teammate visibility as the register form.
@@ -102,3 +104,8 @@ Adding or changing a field means touching all four, plus `lib/supabase/database.
   - `--logo-em` on `.hero__title` is the measured width of the CODE♡BLUE wordmark (`components/CodeBlueLogo.tsx`). Re-measure it if the wordmark changes.
   - `--ecg-length` (on `.ecg__line` in `app/globals.css`, drawn by `components/EcgLine.tsx`) must match the ECG path. Re-check it if the heartbeat shape or count changes.
 - **Footer year** (`components/CurrentYear.tsx`): the server renders the build year, then the client updates it to the visitor's year. Pages are statically prerendered, so a server-side `new Date()` is frozen at build time.
+
+## Before going live
+- Add `public/banner.jpg`, the 1200×630 share image (not in the repo).
+- Set `NEXT_PUBLIC_SITE_URL` and the two Supabase variables in the host's settings. A production build without the Supabase keys answers sign-ups with a 500.
+- Turn admin sign-in back on (both steps, see "Admin area" above) and create the admin accounts.
