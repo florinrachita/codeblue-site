@@ -9,17 +9,50 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function OrganizersPage() {
-  const organizers = ["Organizer 1", "Organizer 2", "Organizer 3"];
+  const organizers = ["Organizer nr 1", "Organizer nr 2", "Organizer nr 3"];
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16">
-      <h1 className="mb-10 text-center text-3xl font-bold">Organizers</h1>
+    <main
+      style={{
+        maxWidth: "1100px",
+        margin: "0 auto",
+        padding: "40px 24px 64px",
+        color: "#ffffff",
+      }}
+    >
+      <h1
+        style={{
+          fontSize: "36px",
+          fontWeight: "bold",
+          marginBottom: "40px",
+        }}
+      >
+        Organizers
+      </h1>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+          gap: "48px",
+          alignItems: "center",
+        }}
+      >
         {organizers.map((name) => (
           <div
             key={name}
-            className="flex aspect-square items-center justify-center rounded-xl border border-neutral-300 bg-white/5 p-6 text-center text-lg font-semibold shadow-sm"
+            style={{
+              aspectRatio: "1 / 1",
+              backgroundColor: "#c8d0d8",
+              color: "#111111",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "20px",
+              textAlign: "center",
+              fontSize: "18px",
+              fontWeight: "500",
+            }}
           >
             {name}
           </div>
