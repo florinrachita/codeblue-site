@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { event } from "@/lib/data";
+import { event, faqItems } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -9,14 +9,9 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function FaqPage() {
-  const items = [
-    { question: "FAQ item 1", answer: "Answer placeholder 1" },
-    { question: "FAQ item 2", answer: "Answer placeholder 2" },
-    { question: "FAQ item 3", answer: "Answer placeholder 3" },
-  ];
-
   return (
-    <main
+    // A div, not <main>: the layout already wraps every page in <main>.
+    <div
       style={{
         maxWidth: "900px",
         margin: "0 auto",
@@ -34,8 +29,9 @@ export default function FaqPage() {
         FAQ
       </h1>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-        {items.map((item) => (
+      {/* The answers are in Romanian; the rest of the site is marked as English. */}
+      <div lang="ro" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        {faqItems.map((item) => (
           <div
             key={item.question}
             style={{
@@ -45,15 +41,22 @@ export default function FaqPage() {
               padding: "20px",
             }}
           >
-            <p style={{ fontSize: "17px", fontWeight: "600", margin: "0 0 8px 0" }}>
+            <h2
+              style={{
+                fontSize: "17px",
+                fontWeight: "600",
+                lineHeight: "inherit",
+                margin: "0 0 8px 0",
+              }}
+            >
               {item.question}
-            </p>
+            </h2>
             <p style={{ fontSize: "15px", opacity: 0.75, margin: 0 }}>
               {item.answer}
             </p>
           </div>
         ))}
       </div>
-    </main>
+    </div>
   );
 }
